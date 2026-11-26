@@ -1,217 +1,192 @@
-# Emotion-Detection
-# Emotion Detection System using Computer Vision
-## About the Project
+# Facial Emotion Recognition Using CNN
 
-This project is a Real-Time Emotion Detection System developed using Computer Vision and Deep Learning (CNN). The system captures live video through a webcam, detects human faces, and predicts emotions in real time.
+## Project Overview
 
-The model is trained using facial expression images and classifies emotions into seven categories:
+Facial Emotion Recognition is a deep learning-based computer vision project that classifies visible facial expressions into seven categories using a Convolutional Neural Network (CNN).
 
-Angry
+This project uses the FER2013 dataset and OpenCV for face detection and real-time webcam-based facial expression classification.
 
-Disgusted
+## Objectives
 
-Fearful
+- Build a CNN-based facial expression classification model.
+- Recognize seven different facial expression categories.
+- Perform real-time face detection using a webcam.
+- Evaluate model performance using accuracy, precision, recall and F1-score.
+- Visualize classification performance using a confusion matrix.
 
-Happy
+## Emotion Categories
 
-Neutral
+The model classifies facial expressions into seven categories:
 
-Surprised
+1. Angry
+2. Disgust
+3. Fear
+4. Happy
+5. Neutral
+6. Sad
+7. Surprise
 
-Sad
+## Technologies Used
 
-This project demonstrates the practical implementation of Artificial Intelligence, Image Processing, and Convolutional Neural Networks for emotion recognition.
-
-## Team Members
-Aditi Verma
-
-Jayanshi Ratan Sinha
-
-Anchal Rani
-
-Yash Chauhan
-
-## Features
-Real-time emotion detection using webcam
-
-Face detection using Haar Cascade Classifier
-
-CNN-based emotion classification
-
-Training and live prediction modes
-
-Data augmentation for better performance
-
-Accuracy and loss visualization
-
-Automatic model saving after training
-
-## Technology Stack
-Programming Language
-Python
-
-Libraries and Frameworks
-
-TensorFlow / Keras
-
-OpenCV
-
-NumPy
-
-Matplotlib
-
-Concepts Used
-
-Computer Vision
-
-Deep Learning
-
-Convolutional Neural Networks (CNN)
-
-Image Processing
-
-Real-Time Prediction
+- Python
+- TensorFlow
+- Keras
+- OpenCV
+- NumPy
+- Matplotlib
+- Scikit-learn
 
 ## Project Structure
+
+```text
 Emotion-Detection/
 │
-├── emotion.py
-
-├── model.h5
-
-├── training_plot.png
-
-├── haarcascade_frontalface_default.xml
-
+├── .vscode/
+│
 ├── fer2013_extracted/
-
 │   ├── train/
-
 │   └── test/
 │
-├── requirements.txt
+├── dataset.py
+├── emotion.py
+├── evaluation.py
+│
+├── model.h5
+├── training_plot.png
+├── confusion_matrix.png
+├── evaluation_results.txt
+│
+├── haarcascade_frontalface_default.xml
+│
 └── README.md
-
-## Dataset
-Dataset Used: FER-2013 (Facial Expression Recognition Dataset)
-Dataset Information:
-
-Training Images: 28,709
-
-Validation Images: 7,178
-
-Image Size: 48 × 48
-
-Grayscale Images
-
-Dataset is used to train the CNN model for facial emotion classification.
+```
 
 ## Model Architecture
 
-The system uses a Convolutional Neural Network consisting of:
+The project uses a Convolutional Neural Network (CNN).
 
-Input Layer (48×48×1)
+The model includes:
 
-Convolution Layer (32 Filters)
+- Convolutional layers for feature extraction.
+- ReLU activation functions.
+- Max Pooling layers for dimensionality reduction.
+- Dropout layers to help reduce overfitting.
+- Fully Connected Dense layers.
+- Softmax output layer for seven-class classification.
 
-Convolution Layer (64 Filters)
+### Model Configuration
 
-Max Pooling
-Dropout
-Convolution Layer (128 Filters)
+- Input Image Size: 48 × 48 pixels
+- Color Mode: Grayscale
+- Number of Classes: 7
+- Optimizer: Adam
+- Loss Function: Categorical Crossentropy
+- Epochs: 50
 
-Max Pooling
-Convolution Layer (128 Filters)
+## Dataset
 
-Max Pooling
-Flatten Layer
-Dense Layer (1024 Neurons)
+This project uses the FER2013 (Facial Expression Recognition 2013) dataset.
 
-Dropout
-Output Layer (7 Classes)
+The dataset contains grayscale facial images categorized into seven expression classes.
 
-The output layer uses Softmax Activation for emotion prediction.
+The dataset is divided into:
 
-## Installation
+- Training dataset
+- Testing dataset
 
-Clone Repository
-git clone <your-repository-link>
+## Model Evaluation Results
 
-Move into Project Directory
+The trained CNN model was evaluated using 7,178 test images.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Test Accuracy | 59% |
+| Macro Precision | 0.57 |
+| Macro Recall | 0.50 |
+| Macro F1-Score | 0.51 |
+| Weighted F1-Score | 0.58 |
+
+### Emotion-wise F1 Scores
+
+| Emotion | F1-Score |
+|---|---:|
+| Angry | 0.50 |
+| Disgust | 0.16 |
+| Fear | 0.31 |
+| Happy | 0.82 |
+| Neutral | 0.56 |
+| Sad | 0.49 |
+| Surprise | 0.72 |
+
+These results represent the current model evaluation. Performance may change with future improvements.
+
+## Confusion Matrix
+
+The confusion matrix visualizes the correctly and incorrectly classified facial expressions.
+
+![Confusion Matrix](confusion_matrix.png)
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Aditi003-ai/Emotion-Detection.git
+```
+
+### 2. Open the Project Folder
+
+```bash
 cd Emotion-Detection
+```
 
-Install Dependencies
+### 3. Install Required Libraries
 
-pip install tensorflow
+```bash
+pip install tensorflow numpy matplotlib scikit-learn opencv-python
+```
 
-pip install opencv-python
+### 4. Train the Model
 
-pip install numpy
-
-pip install matplotlib
-
-How to Run the Project
-
-Train the Model
-
+```bash
 python emotion.py --mode train
+```
 
-Output Generated:
+### 5. Evaluate the Model
 
-model.h5
-training_plot.png
+```bash
+python evaluation.py
+```
 
-Run Live Emotion Detection
+### 6. Run Real-Time Emotion Detection
 
+```bash
 python emotion.py --mode display
+```
 
-Press:
-q → Exit Webcam
-
-## Working Methodology
-Load training and testing dataset
-
-Apply image preprocessing and augmentation
-
-Train CNN model
-
-Save trained model
-
-Open webcam
-
-Detect faces using Haar Cascade
-
-Predict emotions
-
-Display emotion label on screen
+Make sure the FER2013 dataset, trained model and Haar Cascade XML file are available in the correct project locations.
 
 ## Future Improvements
-Improve model accuracy
 
-Support multiple face detection
+- Improve classification accuracy.
+- Experiment with transfer learning using MobileNetV2.
+- Compare different deep learning architectures.
+- Improve recognition of underperforming expression categories.
+- Add model comparison visualizations.
+- Explore explainable AI techniques to understand model predictions.
 
-Deploy as web application
+## Limitations
 
-Add emotion analytics dashboard
+- Model performance depends on image quality, lighting and facial visibility.
+- Some facial expressions can be difficult to distinguish.
+- The model classifies visible facial expressions; it does not determine a person's actual emotional state.
 
-Improve UI design
+## Author
 
-## Learning Outcomes
-This project helped in understanding:
+**Aditi Verma**
 
-Deep Learning workflow
+GitHub: https://github.com/Aditi003-ai
 
-CNN architecture
+---
 
-Image preprocessing
-
-Real-time computer vision
-
-Model evaluation and prediction
-
-## Acknowledgements
-FER-2013 Dataset
-
-TensorFlow Documentation
-
-OpenCV Documentation
+If you find this project interesting, feel free to explore the repository.
