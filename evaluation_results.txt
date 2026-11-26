@@ -1,0 +1,19 @@
+EMOTION RECOGNITION MODEL RESULTS
+---------------------------------
+Test Accuracy: 58.62%
+Test Loss: 1.0972
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+       angry       0.47      0.54      0.50       958
+     disgust       0.56      0.09      0.16       111
+        fear       0.42      0.25      0.31      1024
+       happy       0.83      0.81      0.82      1774
+     neutral       0.53      0.58      0.56      1233
+         sad       0.44      0.54      0.49      1247
+    surprise       0.73      0.70      0.72       831
+
+    accuracy                           0.59      7178
+   macro avg       0.57      0.50      0.51      7178
+weighted avg       0.59      0.59      0.58      7178
